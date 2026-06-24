@@ -22,15 +22,14 @@ El escenario modela una **cocina central en Ate** que debe entregar pedidos a cl
 - 🚦 Factor de congestión en hora punta: **×1.60**
 ---
  
-## 📁 Estructura del Repositorio
+## 📁 Archivos
  
-```
-FUERZABRUTA_vs_VORAZ/
-│
-├── escenario_base.py                       # Escenario con 5 clientes (N=5, 120 permutaciones)
-├── escenario_expandido_pruebaEstres.py     # Prueba de estrés con 9 clientes (N=9, 362,880 permutaciones)
-└── catering_gourmet_RutaUltimaMilla.ipynb  # Análisis interactivo y visualización comparativa
-```
+| Archivo | Descripción |
+|---|---|
+| `escenario_base.py` | Benchmark con N=5 clientes — compara ambos algoritmos |
+| `escenario_expandido_pruebaEstres.py` | Prueba de estrés con N=9 clientes — demuestra colapso de FB |
+| `catering_gourmet_RutaUltimaMilla.ipynb` | Análisis empírico con gráficos y mapa interactivo de Lima |
+ 
  
 ---
  
@@ -48,38 +47,17 @@ FUERZABRUTA_vs_VORAZ/
 - El Voraz activa **múltiples unidades motorizadas** cuando la capacidad se supera
 ---
  
-## 📊 Resultados Clave
- 
-| Métrica | Fuerza Bruta (N=5) | Voraz (N=5) |
-|---------|--------------------|-------------|
-| Rutas evaluadas | 120 | ~25 |
-| Tiempo de ruta (h) | óptimo | +X% vs óptimo |
-| CPU (ms) | ~0.30 ms | < 0.01 ms |
-| Garantía de optimalidad | ✅ Sí | ❌ No (heurístico) |
- 
-> Con N=9, la Fuerza Bruta puede tardar varios segundos; el Voraz responde en < 1 ms.
- 
----
- 
 ## 🚀 Cómo ejecutar
  
-### Requisitos
 ```bash
-pip install itertools  # Incluido en Python estándar
-```
- 
-### Escenario base
-```bash
+# Escenario base
 python escenario_base.py
-```
  
-### Prueba de estrés
-```bash
+# Prueba de estrés
 python escenario_expandido_pruebaEstres.py
 ```
  
-### Notebook interactivo
-Abrir `catering_gourmet_RutaUltimaMilla.ipynb` en Jupyter o Google Colab.
+El notebook `.ipynb` se abre directamente en [Google Colab](https://colab.research.google.com/).  
  
 ---
  
